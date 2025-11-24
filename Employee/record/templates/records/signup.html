@@ -1,0 +1,182 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #e3a2b5, #c2a4dc, #91b2e1);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @keyframes gradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .signup-card {
+      width: 400px;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-align: center;
+      position: relative;
+    }
+
+    .signup-card::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 75%;
+      height: 25px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      filter: blur(4px);
+    }
+
+    h1 {
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .social-icons {
+      margin: 10px 0 20px;
+    }
+
+    .social-icons a {
+      border: 1px solid #ccc;
+      border-radius: 50%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 5px;
+      width: 40px;
+      height: 40px;
+      color: white;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      border: none;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #e0e0e0;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background-color: #17395c;
+      color: white;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0e2c4a;
+    }
+
+    .back-to-login {
+      margin-top: 15px;
+      font-size: 13px;
+      color: white;
+    }
+
+    .back-to-login a {
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .back-to-login a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="signup-card">
+    <form method="POST">
+      {% csrf_token %}
+      <h1>Sign Up</h1>
+
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-google-plus-g"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+
+      <input type="text" placeholder="First Name" name="fname" required />
+      <input type="text" placeholder="Last Name" name="lname" required />
+      <input type="text" placeholder="User Name" name="uname" required />
+      <input type="email" placeholder="Email" name="email" required />
+      <input type="password" placeholder="Password" name="psw" required />
+      <input type="password" placeholder="Confirm Password" name="psw1" required />
+
+      <button type="submit">Sign Up</button>
+
+      <div class="back-to-login">
+        Already have an account? <a href="{% url 'login' %}">Login</a>
+      </div>
+    </form>
+
+    {% for i in messages %}
+    <script>
+      alert("{{ i }}");
+    </script>
+    {% endfor %}
+  </div>
+</body>
+
+</html>

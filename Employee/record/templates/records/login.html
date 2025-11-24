@@ -1,0 +1,188 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #e3a2b5, #c2a4dc, #91b2e1);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .login-card {
+            width: 360px;
+            padding: 40px 30px 25px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        .login-card::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 75%;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            filter: blur(4px);
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            background-color: #17395c;
+            color: white;
+            font-size: 30px;
+            line-height: 70px;
+            text-align: center;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            background-color: #17395c;
+            border-radius: 5px;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            color: white;
+            margin-right: 10px;
+        }
+
+        .input-group input {
+            background: none;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        .input-group input::placeholder {
+            color: #cdd6e0;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #17395c;
+            margin: 10px 0 20px;
+        }
+
+        .options input {
+            margin-right: 5px;
+        }
+
+        .options a {
+            text-decoration: none;
+            color: #17395c;
+        }
+
+        .options a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background-color: #17395c;
+            color: white;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0e2c4a;
+        }
+
+        .signup {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #17395c;
+        }
+
+        .signup a {
+            text-decoration: none;
+            color: #17395c;
+            font-weight: 600;
+        }
+
+        .signup a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <div class="avatar">
+            <i class="fas fa-user"></i>
+        </div>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" name="uname" placeholder="Email ID" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="psw" placeholder="Password" required>
+            </div>
+            <div class="options">
+                <label><input type="checkbox"> Remember me</label>
+                <a href="#">Forgot Password?</a>
+            </div>
+            <button type="submit">LOGIN</button>
+        </form>
+        <div class="signup">
+            Don’t have an account? <a href="{% url 'signup' %}">Sign Up</a>
+        </div>
+        {% for i in messages %}
+        <script>
+            alert("{{ i }}");
+        </script>
+        {% endfor %}
+    </div>
+
+</body>
+
+</html>

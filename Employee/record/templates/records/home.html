@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Employee Dashboard</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f4f8;
+            color: #333;
+            padding-top: 70px; /* For navbar spacing */
+        }
+        .container {
+            max-width: 900px;
+        }
+        h2 {
+            font-weight: 600;
+            color: #344055;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        .card.bg-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+        .card.bg-success {
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            color: #fff;
+        }
+        .card .card-body h5 {
+            font-weight: 600;
+        }
+        .fs-3 {
+            font-weight: 700;
+            font-size: 2.5rem;
+        }
+        #empChart {
+            border-radius: 12px;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+        .card-body h5 {
+            margin-bottom: 20px;
+            color: #344055;
+        }
+        /* Navbar customization */
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #344055 !important;
+        }
+        .nav-link {
+            font-weight: 600;
+            color: #344055 !important;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover, .nav-link:focus {
+            color: #667eea !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="#">EmployeeMgmt</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="{% url 'home' %}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'employee_list' %}">Employees</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'department_list' %}">Departments</a>
+            </li>
+            <li class="nav-item">
+                <li class="nav-item"><span class="nav-link disabled text-dark"><i class="far fa-user me-1"></i>Welcome {{ user.username }}</span></li>
+                    <li class="nav-item"><a class="nav-link text-danger" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+                </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <h2>📊 Employee Dashboard</h2>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="card bg-primary">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Total Employees</h5>
+                        <p class="fs-3">{{ total_employees }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card bg-success">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Total Departments</h5>
+                        <p class="fs-3">{{ total_departments }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Employees per Department</h5>
+                <canvas id="empChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const ctx = document.getElementById('empChart').getContext('2d');
+        const empChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ labels|safe }},
+                datasets: [{
+                    label: 'Employees',
+                    data: {{ data|safe }},
+                    backgroundColor: [
+                        '#667eea', '#764ba2', '#43cea2', '#185a9d', '#f7971e', '#ffd200',
+                        '#ff6e7f', '#bfe9ff', '#d9a7c7', '#fffcdc'
+                    ],
+                    borderColor: '#344055',
+                    borderWidth: 1,
+                    borderRadius: 6,
+                    maxBarThickness: 50,
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#344055',
+                        titleColor: '#fff',
+                        bodyColor: '#fff'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        precision: 0,
+                        ticks: { stepSize: 1 },
+                        grid: { color: '#e2e8f0' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            color: '#344055',
+                            font: { weight: '600' }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

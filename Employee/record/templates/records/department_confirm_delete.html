@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+  <div class="card shadow p-4 rounded" style="max-width: 450px; width: 100%;">
+    <h3 class="card-title text-danger mb-3 text-center">Delete Department</h3>
+    <p class="text-center mb-4">Are you sure you want to delete <strong>{{ department.name }}</strong>?</p>
+    <form method="post" class="d-flex justify-content-center gap-3">
+      {% csrf_token %}
+      <button class="btn btn-danger px-4" type="submit">
+        <i class="bi bi-trash-fill"></i> Yes, delete
+      </button>
+      <a href="{% url 'department_list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
